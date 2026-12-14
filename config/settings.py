@@ -19,9 +19,22 @@ INSTALLED_APPS = [
 REST_FRAMEWORK = {
 'DEFAULT_AUTHENTICATION_CLASSES': ['rest_framework_simplejwt.authentication.JWTAuthentication'],
 'DEFAULT_PERMISSION_CLASSES': ['rest_framework.permissions.AllowAny'],
+'DEFAULT_THROTTLE_CLASSES': [
+        'rest_framework.throttling.AnonRateThrottle',
+        'rest_framework.throttling.UserRateThrottle',
+    ],
+    'DEFAULT_THROTTLE_RATES': {
+        'anon': '50/day',
+        'user': '500/day',
+    },
 "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
     "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
     "PAGE_SIZE": 10,
+}
+SPECTACULAR_SETTINGS = {
+	"TITLE": "Car shop API",
+	"DESCRIPTION": "API of car shop",
+	"VERSION": "1.0.0",
 }
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
