@@ -4,12 +4,12 @@ from rest_framework import serializers
 class CategorySerializer(serializers.ModelSerializer):
     class Meta:
         model = Category
-        fields = "__all_"
+        fields = "__all__"
 
 class ImageSerializer(serializers.ModelSerializer):
     class Meta:
         model = Image
-        fields = "__all_"
+        fields = "__all__"
 
 class CarSerializer(serializers.ModelSerializer):
     category = CategorySerializer(read_only=True)
