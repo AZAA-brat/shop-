@@ -15,9 +15,10 @@ class Car(models.Model):
     )
     name = models.CharField(max_length=200)
     description = models.TextField("Full explanation for the car")
-    price = models.PositiveIntegerField()
+    price = models.PositiveIntegerField("price in dollars, whole dollars")
     year = models.PositiveIntegerField()
     created_at = models.DateTimeField(auto_now_add=True)
+    in_stock = models.BooleanField("Is this car available?",default=False)
 
     def __str__(self):
         return self.name
