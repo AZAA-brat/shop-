@@ -1,3 +1,39 @@
 from django.db import models
 
-# Create your models here.
+class Category(models.Model):
+    name = models.CharField(max_length=200, unique=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.name
+
+class Car(models.Model):
+    category = models.ForeignKey(
+        Category,
+        on_delete=models.CASCADE,
+        related_name="cars"
+    )
+    name = models.CharField(max_length=200)
+    description = models.TextField("Full explanation for the car")
+    price = models.PositiveIntegerField()
+    year = models.PositiveIntegerField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.name
+
+class Image(models.Model):
+    LABELS = [
+        ("front", "front side"),
+        ("back", "back side"),
+        ("inside", "inside"),
+        ("baggage", "baggage")
+    ]
+    Car = models.ForeignKey(
+        Car,
+        on_delete=models.CASCADE,
+        related_name="images"
+    )
+
+    labels = models.CharField(max_length=30, choices=LABELS)
+    image = models.ImageField(upload_to="cars/")
