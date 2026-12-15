@@ -14,6 +14,13 @@ from drf_spectacular.utils import extend_schema, extend_schema_view
 class CarView(ListCreateAPIView):
     queryset = Car.objects.all()
     serializer_class = CarSerializer
+    filterset_class = CarFilter
+    filter_backends = [DjangoFilterBackend, filters.SearchFilter, filters.OrderingFilter,]
+    search_fields = ["name", "price", "category__name"]
+    ordering_fields = ["price", "year", "created_at", "in_stock"]
+    ordering = ["-price"]
+    filterset_fields = ["category", "price", "year", "in_stock"]
+    pagination_class = CarPagination
 
 @extend_schema_view(
     get=extend_schema(summary="Retrieve a car", tags=["cars"]),
@@ -24,11 +31,6 @@ class CarView(ListCreateAPIView):
 class CarListView(RetrieveUpdateDestroyAPIView):
     queryset = Car.objects.all()
     serializer_class = CarSerializer
-    filterset_class = CarFilter
-    filter_backends = [DjangoFilterBackend, filters.SearchFilter, filters.OrderingFilter,]
-    search_fields = ["name", "price", "category__name"]
-    ordering_fields = ["price", "year", "created_at", "is_stock"]
-    pagination_class = CarPagination
 
     @extend_schema(description="Return all cars")
     def get(self, request, *args, **kwargs):
